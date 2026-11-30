@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recibos de descargo interno</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#122A50"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f2ed;--fg:#16191d;--mu:#667085;--cd:#fff;--ln:#d6d3c8;--ac:#122A50;--on:#fff;--or:#EE6225;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e131a;--fg:#e9ecf0;--mu:#97a1b0;--cd:#17202b;--ln:#2a3544;--ac:#7ea6e8;--on:#0e131a}}
+:root[data-theme="dark"]{--bg:#0e131a;--fg:#e9ecf0;--mu:#97a1b0;--cd:#17202b;--ln:#2a3544;--ac:#7ea6e8;--on:#0e131a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}button{font:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ui,#view{max-width:680px;margin:0 auto;padding:14px 14px 48px}
+h1{font-size:21px;margin:0}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;font:inherit;color:var(--fg);background:var(--cd);border:1px solid var(--ln);border-radius:8px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ad{grid-template-columns:1fr auto;align-items:center}
+.tabs{display:flex;margin:12px 0 2px;border-bottom:2px solid var(--ln)}
+.tabs button{flex:1;padding:10px 2px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;font-weight:600;font-size:14px;color:var(--mu)}
+.tabs button.on{color:var(--fg);border-bottom-color:var(--or)}
+.btn{display:block;width:100%;padding:13px;margin-top:14px;border:1px solid var(--ac);border-radius:8px;background:var(--ac);color:var(--on);font-weight:600;font-size:16px}
+.btn.ghost{background:none;color:var(--fg);border-color:var(--ln)}
+.qk{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.qk button{padding:6px 10px;border:1px solid var(--ln);border-radius:99px;background:var(--cd);color:var(--fg);font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--ln)}
+.row .d,.row .ft{grid-column:1/-1}.row .ft{display:flex;justify-content:space-between;align-items:center}
+.row .i{font-weight:600;font-variant-numeric:tabular-nums}.row .x{background:none;border:0;color:var(--mu);font-size:13px;padding:4px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:20px}
+.mu,small{color:var(--mu)}.mu{font-size:13px;margin:4px 0}
+.li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 12px;margin-top:8px;background:var(--cd);border:1px solid var(--ln);border-radius:8px}
+.li span{color:var(--mu);font-size:14px}.li .am{font-weight:700;text-align:right}.li .bd{background:var(--or);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px}
+.li .del{grid-column:2;background:none;border:0;color:var(--mu);font-size:13px;text-align:right;padding:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{font-size:13px;padding:3px 9px;border:1px solid var(--ln);border-radius:99px}.chips .pd{border-color:var(--or);color:var(--or)}
+.lg{max-height:54px;max-width:130px;object-fit:contain}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar .btn{margin-top:0}.bar .btn:first-child{grid-column:1/-1}
+#toast{position:fixed;left:12px;right:12px;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);border-radius:10px 10px 0 0;text-align:center;font-size:14px}
+.paper{margin-top:14px;background:#fff;color:#111;border:1px solid #cfcfcf;border-radius:6px;padding:18px;font-size:12.5px;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper small{color:#555;display:block;font-weight:400}
+.paper .ph{display:flex;align-items:center;gap:12px;border-bottom:3px solid #EE6225;padding-bottom:10px}
+.paper .en{flex:1}.paper .en b{font-size:15px;color:#122A50;display:block}
+.paper .num{text-align:right;font-weight:700;white-space:nowrap}
+.paper h2{font-size:16px;margin:12px 0 8px;color:#122A50}
+.paper dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 10px}.paper dt{color:#555}.paper dd{margin:0;font-weight:600}
+.tw{overflow-x:auto}.paper table{width:100%;border-collapse:collapse}
+.paper th,.paper td{padding:5px 6px;border-bottom:1px solid #ddd;text-align:right}.paper th:first-child,.paper td:first-child{text-align:left}
+.paper th{background:#122A50;color:#fff;font-weight:600}.paper tfoot td{font-weight:700;border-top:2px solid #122A50;border-bottom:0;font-size:14px}
+.paper .lit{font-weight:700;margin:10px 0}
+.pay{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0;padding:8px 10px;background:#f4f4f1;border-radius:4px}.pay .sd{color:#b3380a}
+.paper .dec{font-size:12px;color:#333;border-left:3px solid #EE6225;padding-left:8px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px;text-align:center}
+.sg div{border-top:1px solid #111;padding-top:4px;font-size:12px;font-weight:600}.sg small{font-weight:400}
+.f2{margin:14px 0 0;font-size:11px;color:#777;text-align:center}
+@page{margin:12mm}
+@media print{body{background:#fff}.np{display:none!important}#view{padding:0;max-width:none}.paper{border:0;margin:0;padding:0}}
+</style></head><body>
+<div id="ui">
+<h1>Recibos de descargo interno</h1>
+<nav class="tabs"><button data-m="new" class="on">Nuevo</button><button data-m="log">Registro</button><button data-m="pry">Proyectos</button><button data-m="emp">Empresa</button></nav>
+
+<section id="new">
+<label>Tipo de recibo</label><select id="tipo"></select>
+<div class="g2"><div><label>Fecha</label><input id="fecha" type="date"></div><div><label>Moneda</label><select id="mon"><option>Bolivianos</option><option>Dólares americanos</option></select></div></div>
+<label>Proyecto / obra</label><select id="proy"></select><input id="pn" placeholder="Nombre del nuevo proyecto" style="margin-top:6px" hidden>
+<label id="lq">Tienda / ferretería</label><input id="quien" list="dl" autocomplete="off" placeholder="Nombre"><datalist id="dl"></datalist>
+<div class="g2"><div><label id="ld">NIT</label><input id="doc"></div><div id="cx"><label>Teléfono</label><input id="tel" inputmode="tel"></div></div>
+<div id="cy"><label>Dirección de la tienda</label><input id="dir"><label>N.º de factura o nota del proveedor (si hay)</label><input id="nota"></div>
+<label>Detalle</label><div id="qk" class="qk"></div><div id="items"></div>
+<button type="button" class="btn ghost" id="add" style="margin-top:0">+ Agregar línea</button>
+<div class="tot"><span>Total</span><b id="tot"></b></div><p id="lit" class="mu"></p>
+<div class="g2"><div><label>Forma de pago</label><select id="pago"><option>Efectivo</option><option>Transferencia</option><option>QR</option><option>Cheque</option><option>Depósito</option><option>Tarjeta</option><option value="Crédito">Crédito (por pagar)</option></select></div>
+<div><label>Monto pagado</label><input id="pgd" type="number" inputmode="decimal" step="any" placeholder="Igual al total"></div></div>
+<p id="sd" class="mu"></p>
+<div class="g2"><div><label>N.º operación / cheque</label><input id="ref"></div><div><label>Origen del dinero</label><select id="orig"><option>Caja de la empresa</option><option>Cuenta bancaria</option><option>Fondos propios (a reembolsar)</option></select></div></div>
+<div id="rw"><label>Respaldo</label><select id="resp"><option value="sin">Proveedor no dio comprobante</option><option value="perdido">Comprobante extraviado</option><option value="adj">Comprobante adjunto</option></select></div>
+<label>Observaciones</label><textarea id="obs" rows="2"></textarea>
+<div class="g2"><div><label>Entrega / realizó la compra</label><input id="s1"></div><div><label>Recibe conforme</label><input id="s2" placeholder="Si es otro nombre"></div></div>
+<label>Autoriza</label><input id="s3">
+<button class="btn" id="gen">Generar recibo</button>
+</section>
+
+<section id="log" hidden>
+<div class="g2"><div><label>Proyecto</label><select id="fp"></select></div><div><label>Tipo</label><select id="ft"></select></div></div>
+<label>Mes</label><input id="fm" type="month">
+<div id="sum"></div><div id="list"></div>
+<button class="btn ghost" id="csv">Copiar registro para Excel</button>
+</section>
+
+<section id="pry" hidden>
+<label>Nuevo proyecto</label><div class="g2 ad"><input id="pnn" placeholder="Nombre del proyecto"><button class="btn" id="pad" style="margin:0;width:auto">Agregar</button></div>
+<div id="pl"></div>
+</section>
+
+<section id="emp" hidden>
+<p class="mu">Estos datos salen en el encabezado de cada recibo.</p>
+<label>Nombre de la empresa</label><input id="e_nombre">
+<div class="g2"><div><label>NIT</label><input id="e_nit"></div><div><label>Teléfono</label><input id="e_tel"></div></div>
+<label>Dirección y ciudad</label><input id="e_dir">
+<label>Responsable (autoriza por defecto)</label><input id="e_resp">
+<label>Logo</label><div id="lp" class="mu"></div><input id="lgf" type="file" accept="image/*"><button class="btn ghost" id="lgx" style="margin-top:8px">Quitar logo</button>
+<label>Respaldo de datos</label><button class="btn ghost" id="bk1" style="margin-top:0">Copiar respaldo</button>
+<textarea id="rt" rows="3" placeholder="Pega aquí un respaldo para restaurarlo" style="margin-top:8px"></textarea><button class="btn ghost" id="rs" style="margin-top:8px">Restaurar respaldo</button>
+<p class="mu">Todo se guarda en este celular. Copia un respaldo de vez en cuando y guárdalo en tus notas o WhatsApp.</p>
+</section>
+</div>
+
+<section id="view" hidden>
+<div class="np bar"><button class="btn ghost" id="bk">← Volver</button><button class="btn" id="pr">Imprimir / PDF</button><button class="btn ghost" id="cpy">Copiar texto</button><button class="btn ghost" id="tpl" style="grid-column:1/-1">Usar como plantilla de un recibo nuevo</button></div>
+<p class="mu np">Si no abre la impresión, toma una captura o copia el texto para enviarlo.</p>
+<div id="paper"></div>
+</section>
+<div id="toast" class="np" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={compra:['Compra de materiales','Tienda / ferretería','Ej.: cemento portland'],anticipo:['Anticipo a personal','Personal que recibe','Ej.: anticipo de sueldo'],sueldo:['Pago de sueldo','Empleado/a (nombre y cargo)','Ej.: sueldo del mes de'],utilidades:['Pago de utilidades','Socio / ingeniero que recibe','Ej.: utilidades de la obra'],servicio:['Pago de servicio / honorarios','Quien presta el servicio','Ej.: honorarios, transporte'],otro:['Otro gasto','Beneficiario','Ej.: descripción del gasto']};
+const UN=['unid','bolsa','kg','qq','tn','barra','m³','m²','m','pza','lt','gl','balde','caja','rollo','paq','saco','viaje','día','jornal','mes','glb'];
+const G=[[/cemento|yeso|\bcal\b/i,'bolsa'],[/fierro|hierro|acero/i,'barra'],[/arena|arenilla|ripio|grava|piedra|agregado/i,'m³'],[/clavo|alambre|electrodo|soldadura/i,'kg'],[/ladrillo|bloque|tubo|calamina|codo|plancha|puerta|ventana/i,'pza'],[/pintura|barniz|impermeab/i,'gl'],[/cable|manguera/i,'m'],[/sueldo|salario/i,'mes'],[/jornal|albañil|ayudante/i,'jornal'],[/flete|volqueta|transporte/i,'viaje']];
+const guess=s=>{const g=G.find(x=>x[0].test(s));return g&&g[1]};
+let db={n:1,emp:{nombre:'IDEA · Ingeniería, Diseño, Estructura y Arquitectura'},proy:[],dir:{},recs:[],d:{}},cur=null,back='new',tt;
+try{const s=localStorage.getItem('rdi');if(s){const x=JSON.parse(s);if(x.co&&!x.emp)x.emp={nombre:x.co};db=Object.assign(db,x)}}catch(e){}
+db.recs.forEach(r=>{if(r.obra&&!db.proy.includes(r.obra))db.proy.push(r.obra)});
+const save=()=>{try{localStorage.setItem('rdi',JSON.stringify(db))}catch(e){toast('No se pudo guardar: sin espacio')}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=n=>(+n||0).toLocaleString('es-BO',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fd=s=>String(s).split('-').reverse().join('/');
+const td=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const sym=m=>m[0]=='B'?'Bs':'$us';
+const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const D=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const C=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+function w(n){if(n==0)return'cero';
+if(n>=1e6){const m=Math.floor(n/1e6),r=n%1e6;return(m==1?'un millón':w(m).replace(/uno$/,'un')+' millones')+(r?' '+w(r):'')}
+if(n>=1000){const m=Math.floor(n/1000),r=n%1000;return(m==1?'mil':w(m).replace(/uno$/,'un')+' mil')+(r?' '+w(r):'')}
+if(n==100)return'cien';if(n>=100)return C[Math.floor(n/100)]+(n%100?' '+w(n%100):'');
+if(n<30)return U[n];return D[Math.floor(n/10)]+(n%10?' y '+U[n%10]:'')}
+function lit(t,m){t=Math.round(t*100)/100;const e=Math.floor(t),c=Math.round((t-e)*100),s=w(e);return'Son: '+s[0].toUpperCase()+s.slice(1)+' '+String(c).padStart(2,'0')+'/100 '+m}
+const tot=r=>r.it.reduce((a,i)=>a+i.q*i.p,0);
+const sal=r=>Math.max(0,tot(r)-(r.pag==null?tot(r):r.pag));
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2800)}
+async function cp(s){try{await navigator.clipboard.writeText(s);toast('Copiado')}catch(e){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();try{document.execCommand('copy');toast('Copiado')}catch(_){toast('No se pudo copiar')}a.remove()}}
+
+function addRow(d='',q=1,u='',p=''){const m=!!u;u=u||'unid';const r=document.createElement('div');r.className='row';
+r.innerHTML='<input class="d" placeholder="Descripción" value="'+esc(d)+'"><input class="q" type="number" inputmode="decimal" step="any" value="'+q+'" aria-label="Cantidad"><select class="u" aria-label="Unidad">'+UN.map(x=>'<option'+(x==u?' selected':'')+'>'+x+'</option>').join('')+'</select><input class="p" type="number" inputmode="decimal" step="any" placeholder="P. unit." value="'+p+'" aria-label="Precio unitario"><div class="ft"><span class="i">0,00</span><button type="button" class="x">Quitar</button></div>';
+if(m)r.dataset.m=1;$('#items').append(r);tipoCh();calc();return r}
+function calc(){let t=0;$$('#items .row').forEach(r=>{const v=(+r.querySelector('.q').value||0)*(+r.querySelector('.p').value||0);r.querySelector('.i').textContent=f(v);t+=v});
+const m=$('#mon').value,s=sym(m),pv=$('#pgd').value,pg=pv===''?($('#pago').value=='Crédito'?0:t):Math.min(+pv||0,t),sd=t-pg;
+$('#tot').textContent=s+' '+f(t);$('#lit').textContent=t>0&&t<1e9?lit(t,m):'';$('#sd').textContent=t>0?(sd>0.004?'Saldo pendiente: '+s+' '+f(sd):'Pago completo'):''}
+function tipoCh(){const k=$('#tipo').value,t=T[k],c=k=='compra';$('#lq').textContent=t[1];$('#ld').textContent=c?'NIT':'CI / NIT';['cx','cy','rw','qk'].forEach(i=>$('#'+i).hidden=!c);const d=$('#items .d');if(d)d.placeholder=t[2]}
+const pyCh=()=>$('#pn').hidden=$('#proy').value!='__n';
+function fillProy(){const o=db.proy.map(p=>'<option>'+esc(p)+'</option>').join(''),a=$('#proy').value,b=$('#fp').value;
+$('#proy').innerHTML='<option value="">Gastos generales (sin proyecto)</option>'+o+'<option value="__n">+ Crear proyecto…</option>';
+$('#fp').innerHTML='<option value="">Todos</option><option value="_">Sin proyecto</option>'+o;$('#proy').value=a;$('#fp').value=b;
+$('#dl').innerHTML=Object.keys(db.dir).map(k=>'<option value="'+esc(k)+'">').join('')}
+function rec(){const v=i=>$('#'+i).value.trim();
+const it=$$('#items .row').map(r=>({d:r.querySelector('.d').value.trim(),u:r.querySelector('.u').value,q:+r.querySelector('.q').value||0,p:+r.querySelector('.p').value||0})).filter(i=>i.q*i.p>0);
+return{tipo:v('tipo'),fecha:$('#fecha').value||td(),obra:$('#proy').value=='__n'?v('pn'):$('#proy').value,quien:v('quien'),doc:v('doc'),tel:v('tel'),dir:v('dir'),nota:v('nota'),mon:v('mon'),pago:v('pago'),ref:v('ref'),orig:v('orig'),resp:v('resp'),obs:v('obs'),s1:v('s1'),s2:v('s2'),s3:v('s3'),pv:$('#pgd').value,it}}
+function reset(){$('#tipo').value='compra';['quien','doc','tel','dir','nota','ref','obs','s2','pgd','pn'].forEach(i=>$('#'+i).value='');$('#fecha').value=td();$('#proy').value=db.d.proy||'';$('#s1').value=db.d.s1||'';$('#s3').value=db.d.s3||db.emp.resp||'';$('#items').innerHTML='';addRow();pyCh()}
+function fill(r){reset();$('#tipo').value=r.tipo;['mon','quien','doc','tel','dir','nota','pago','ref','orig','obs','resp','s1','s2','s3'].forEach(i=>{if(r[i]!=null)$('#'+i).value=r[i]});$('#proy').value=db.proy.includes(r.obra)?r.obra:'';$('#items').innerHTML='';r.it.forEach(i=>addRow(i.d,i.q,i.u,i.p));pyCh();tipoCh();calc()}
+
+function rc(r){const t=tot(r),L=T[r.tipo],e=r.emp||db.emp,s=sym(r.mon),pg=r.pag==null?t:r.pag,sd=sal(r);
+const dec=r.tipo=='compra'?{sin:'Declaro que esta compra se realizó para uso de la empresa y que el proveedor no emitió factura ni recibo. Este documento sirve como descargo interno.',perdido:'Declaro que el comprobante del proveedor se extravió. Este documento respalda el gasto como descargo interno.',adj:'El comprobante original del proveedor se adjunta a este recibo.'}[r.resp]:'Se entrega y se recibe conforme la suma indicada, por el concepto detallado en este recibo.';
+const kv=[['Proyecto / obra',r.obra||'Gastos generales'],[L[1],r.quien],['NIT / CI',r.doc],['Teléfono',r.tel],['Dirección',r.dir],['N.º factura / nota',r.nota]].filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('');
+const a=[e.nit&&'NIT '+e.nit,e.dir,e.tel&&'Tel. '+e.tel].filter(Boolean).map(x=>esc(x)).join(' · ');
+const sg=[[r.s1,r.tipo=='compra'?'Realizó la compra':'Entregué (pago)'],[r.s2||r.quien,'Recibí conforme'],[r.s3,'Autorizado por']].map(x=>'<div>'+(esc(x[0])||'&nbsp;')+'<small>'+x[1]+'</small></div>').join('');
+return'<div class="paper"><div class="ph">'+(db.emp.logo?'<img class="lg" src="'+db.emp.logo+'" alt="Logo">':'')+'<div class="en"><b>'+esc(e.nombre||'Mi empresa')+'</b><small>'+a+'</small></div><div class="num">N.º '+r.num+'<small>'+fd(r.fecha)+'</small></div></div>'
++'<h2>Recibo de descargo interno<small>'+L[0]+'</small></h2><dl>'+kv+'</dl>'
++'<div class="tw"><table><thead><tr><th>Descripción</th><th>Unid.</th><th>Cant.</th><th>P. unit.</th><th>Importe</th></tr></thead><tbody>'+r.it.map(i=>'<tr><td>'+esc(i.d)+'</td><td>'+esc(i.u||'')+'</td><td>'+i.q+'</td><td>'+f(i.p)+'</td><td>'+f(i.q*i.p)+'</td></tr>').join('')+'</tbody><tfoot><tr><td colspan="4">TOTAL '+s+'</td><td>'+f(t)+'</td></tr></tfoot></table></div>'
++'<p class="lit">'+lit(t,r.mon)+'</p>'
++'<div class="pay"><span>Forma de pago: <b>'+r.pago+'</b>'+(r.ref?' · Ref. '+esc(r.ref):'')+'</span>'+(r.orig?'<span>Origen: <b>'+r.orig+'</b></span>':'')+'<span>Pagado: <b>'+s+' '+f(pg)+'</b></span>'+(sd>0.004?'<span class="sd">Saldo pendiente: <b>'+s+' '+f(sd)+'</b></span>':'')+'</div>'
++(r.obs?'<p><b>Observaciones:</b> '+esc(r.obs)+'</p>':'')+'<p class="dec">'+dec+'</p><div class="sg">'+sg+'</div><p class="f2">Documento de uso interno. No reemplaza una factura.</p></div>'}
+const txt=r=>{const t=tot(r),e=r.emp||db.emp;return[(e.nombre||'')+': recibo de descargo interno '+r.num,T[r.tipo][0]+' · '+fd(r.fecha),'Proyecto: '+(r.obra||'Gastos generales'),T[r.tipo][1]+': '+r.quien+(r.doc?' ('+r.doc+')':'')].concat(r.it.map(i=>'- '+i.d+': '+i.q+' '+(i.u||'')+' x '+f(i.p)+' = '+f(i.q*i.p)),['TOTAL: '+sym(r.mon)+' '+f(t),lit(t,r.mon),'Pago: '+r.pago+(r.ref?', ref. '+r.ref:'')]).join('\n')};
+
+const M=['new','log','pry','emp'],EF=['nombre','nit','tel','dir','resp'];
+function show(m){$('#ui').hidden=m=='view';$('#view').hidden=m!='view';if(m!='view'){M.forEach(x=>$('#'+x).hidden=x!=m);$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));if(m=='log')renderLog();if(m=='pry')renderProy();if(m=='emp')empUI()}scrollTo(0,0)}
+function ver(r,from){cur=r;back=from;$('#paper').innerHTML=rc(r);show('view')}
+function empUI(){EF.forEach(k=>$('#e_'+k).value=db.emp[k]||'');$('#lp').innerHTML=db.emp.logo?'<img class="lg" src="'+db.emp.logo+'" alt="Logo">':'Sin logo todavía (PNG o JPG).'}
+function renderLog(){const p=$('#fp').value,k=$('#ft').value,m=$('#fm').value;
+const L=db.recs.filter(r=>(!p||(p=='_'?!r.obra:r.obra==p))&&(!k||r.tipo==k)&&(!m||r.fecha.startsWith(m))).slice().reverse();
+const s={Bs:0,$us:0},by={};let pp=0;
+L.forEach(r=>{const t=tot(r);s[sym(r.mon)]+=t;if(r.mon[0]=='B'){const g=p?T[r.tipo][0]:(r.obra||'Sin proyecto');by[g]=(by[g]||0)+t;pp+=sal(r)}});
+$('#sum').innerHTML='<div class="tot"><span>'+L.length+' recibos</span><b>'+(s.Bs||!s.$us?'Bs '+f(s.Bs):'')+(s.$us?' $us '+f(s.$us):'')+'</b></div><div class="chips">'+Object.keys(by).map(g=>'<span>'+esc(g)+': Bs '+f(by[g])+'</span>').join('')+(pp>0.004?'<span class="pd">Por pagar: Bs '+f(pp)+'</span>':'')+'</div>';
+$('#list').innerHTML=L.length?L.map(r=>'<div class="li" data-n="'+r.num+'"><div><b>'+r.num+'</b> · '+fd(r.fecha)+(sal(r)>0.004?' <span class="bd">Saldo</span>':'')+'</div><div class="am">'+sym(r.mon)+' '+f(tot(r))+'</div><span>'+T[r.tipo][0]+' · '+(esc(r.quien)||'s/n')+(r.obra?' · '+esc(r.obra):'')+'</span><button class="del">Borrar</button></div>').join(''):'<p class="mu">No hay recibos con este filtro.</p>'}
+function renderProy(){$('#pl').innerHTML=db.proy.length?db.proy.map(p=>{const L=db.recs.filter(r=>r.obra==p),t=L.filter(r=>r.mon[0]=='B').reduce((a,r)=>a+tot(r),0);return'<div class="li" data-p="'+esc(p)+'"><div><b>'+esc(p)+'</b></div><div class="am">Bs '+f(t)+'</div><span>'+L.length+' recibos · toca para verlos</span>'+(L.length?'':'<button class="del">Borrar</button>')+'</div>'}).join(''):'<p class="mu">Crea tu primer proyecto para clasificar los recibos.</p>'}
+
+$('#tipo').innerHTML=Object.keys(T).map(k=>'<option value="'+k+'">'+T[k][0]+'</option>').join('');
+$('#ft').innerHTML='<option value="">Todos</option>'+$('#tipo').innerHTML;
+$('#qk').innerHTML=[['Cemento','bolsa'],['Fierro','barra'],['Arena fina','m³'],['Arenilla','m³'],['Ripio','m³'],['Clavos','kg']].map(x=>'<button type="button" data-d="'+x[0]+'" data-u="'+x[1]+'">'+x[0]+' · '+x[1]+'</button>').join('');
+$('#qk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=$$('#items .row').pop();if(!l.querySelector('.d').value&&!l.querySelector('.p').value)l.remove();addRow(b.dataset.d,1,b.dataset.u).querySelector('.p').focus()};
+$('#items').addEventListener('input',e=>{const r=e.target.closest('.row');if(e.target.classList.contains('d')&&!r.dataset.m){const g=guess(e.target.value);if(g)r.querySelector('.u').value=g}calc()});
+$('#items').addEventListener('change',e=>{if(e.target.classList.contains('u'))e.target.closest('.row').dataset.m=1;calc()});
+$('#items').addEventListener('click',e=>{if(e.target.classList.contains('x')){if($$('#items .row').length>1)e.target.closest('.row').remove();calc()}});
+$('#tipo').onchange=()=>{tipoCh();calc()};$('#proy').onchange=pyCh;$('#add').onclick=()=>addRow();
+$('#mon').onchange=$('#pago').onchange=calc;$('#pgd').oninput=calc;
+$('#quien').onchange=e=>{const x=db.dir[e.target.value.trim()];if(!x)return;[['doc',x.doc],['tel',x.tel],['dir',x.dir]].forEach(a=>{if(!$('#'+a[0]).value)$('#'+a[0]).value=a[1]||''})};
+$$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.m));
+$('#fp').onchange=$('#ft').onchange=$('#fm').onchange=renderLog;
+EF.forEach(k=>$('#e_'+k).oninput=e=>{db.emp[k]=e.target.value;save()});
+$('#lgf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);db.emp.logo=c.toDataURL('image/png');save();empUI();toast('Logo guardado')};im.onerror=()=>toast('No se pudo leer la imagen');im.src=rd.result};rd.readAsDataURL(fl)};
+$('#lgx').onclick=()=>{delete db.emp.logo;save();empUI()};
+$('#bk1').onclick=()=>cp(JSON.stringify(db));
+$('#rs').onclick=()=>{try{const x=JSON.parse($('#rt').value);if(!x||!Array.isArray(x.recs))throw 0;db=Object.assign({n:1,emp:{},proy:[],dir:{},recs:[],d:{}},x);save();fillProy();reset();empUI();toast('Respaldo restaurado')}catch(e){toast('El respaldo no es válido')}};
+$('#pad').onclick=()=>{const p=$('#pnn').value.trim();if(!p)return toast('Escribe el nombre del proyecto');if(!db.proy.includes(p))db.proy.push(p);$('#pnn').value='';save();fillProy();renderProy()};
+$('#gen').onclick=()=>{const r=rec(),t=tot(r);if(!r.it.length)return toast('Agrega una línea con cantidad y precio');if(!r.quien)return toast('Falta el nombre: '+T[r.tipo][1].toLowerCase());if($('#proy').value=='__n'&&!r.obra)return toast('Escribe el nombre del proyecto');
+if(r.obra&&!db.proy.includes(r.obra))db.proy.push(r.obra);
+r.pag=r.pv===''?(r.pago=='Crédito'?0:t):Math.min(+r.pv||0,t);delete r.pv;
+r.num='RD-'+String(db.n++).padStart(4,'0');r.emp={nombre:db.emp.nombre,nit:db.emp.nit,dir:db.emp.dir,tel:db.emp.tel};r.s2=r.s2||r.quien;
+db.dir[r.quien]={doc:r.doc,tel:r.tel,dir:r.dir};db.recs.push(r);db.d={proy:r.obra,s1:r.s1,s3:r.s3};save();fillProy();reset();ver(r,'new')};
+$('#bk').onclick=()=>show(back);
+$('#pr').onclick=()=>{try{window.print()}catch(e){toast('Usa el menú del navegador para imprimir')}};
+$('#cpy').onclick=()=>cp(txt(cur));
+$('#tpl').onclick=()=>{fill(cur);show('new')};
+$('#csv').onclick=()=>cp(['N.º\tFecha\tTipo\tProyecto\tNombre\tMoneda\tTotal\tPagado'].concat(db.recs.map(r=>[r.num,r.fecha,T[r.tipo][0],r.obra||'',r.quien,r.mon,tot(r).toFixed(2).replace('.',','),(r.pag==null?tot(r):r.pag).toFixed(2).replace('.',',')].join('\t'))).join('\n'));
+$('#list').onclick=e=>{const li=e.target.closest('.li');if(!li)return;const n=li.dataset.n,b=e.target.closest('.del');
+if(b){if(b.dataset.s){db.recs=db.recs.filter(r=>r.num!=n);save();renderLog()}else{b.dataset.s=1;b.textContent='¿Seguro? Toca otra vez'}return}
+ver(db.recs.find(r=>r.num==n),'log')};
+$('#pl').onclick=e=>{const li=e.target.closest('.li');if(!li)return;const p=li.dataset.p,b=e.target.closest('.del');
+if(b){if(b.dataset.s){db.proy=db.proy.filter(x=>x!=p);save();fillProy();renderProy()}else{b.dataset.s=1;b.textContent='¿Seguro?'}return}
+$('#fp').value=p;$('#ft').value='';$('#fm').value='';show('log')};
+fillProy();reset();show('new');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
