@@ -52,10 +52,38 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .f2{margin:14px 0 0;font-size:11px;color:#777;text-align:center}
 @page{margin:12mm}
 @media print{body{background:#fff}.np{display:none!important}#view{padding:0;max-width:none}.paper{border:0;margin:0;padding:0}}
+</style>
+<style>
+:root{--nav:#122A50;--nv2:#1d3f73}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nav:#0a1730;--nv2:#152c55}}
+:root[data-theme="dark"]{--nav:#0a1730;--nv2:#152c55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cd);z-index:25}
+#ui{max-width:none;margin:0;padding:0}
+#sb{position:fixed;inset:0 auto 0 0;width:252px;background:var(--nav);color:#fff;display:flex;flex-direction:column;z-index:30;transform:translateX(-100%);transition:transform .22s;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nv #sb{transform:none}
+#ov{position:fixed;inset:0;background:rgba(5,12,28,.55);z-index:20;display:none}.nv #ov{display:block}
+#sb .br{display:flex;align-items:center;gap:10px;padding:20px 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+#sb .br img{max-height:40px;max-width:64px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}
+#sb .br b{display:block;font-size:14px;line-height:1.25}#sb .br small{color:#aebbd3;font-size:12px}
+#sb .tabs{display:block;margin:10px 0;border:0;flex:1}
+#sb .tabs button{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:14px 18px;border:0;border-left:4px solid transparent;background:none;color:#cdd7e8;font-size:15px;font-weight:600;text-align:left}
+#sb .tabs button svg{width:20px;height:20px;flex:none}
+#sb .tabs button.on{background:var(--nv2);color:#fff;border-left-color:var(--or)}
+#sb .sf{padding:14px 16px;font-size:12px;color:#8fa0bf;border-top:1px solid rgba(255,255,255,.14)}
+.tb{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--cd);border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
+.tb h1{font-size:18px}
+#mb{width:40px;height:40px;padding:0;border:1px solid var(--ln);border-radius:8px;background:var(--cd);color:var(--fg);font-size:20px;line-height:1}
+#mn .ct{max-width:760px;margin:0 auto;padding:16px 14px 56px}
+#ui section{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:2px 16px 18px}
+#ui section input,#ui section select,#ui section textarea{background:var(--bg)}
+#gen{background:var(--or);border-color:var(--or);color:#fff}
+@media (min-width:900px){#sb{transform:none}#mn{margin-left:252px}#mb{display:none}.nv #ov{display:none}.tb{padding:16px 28px}#mn .ct{padding:24px 28px 56px}}
 </style></head><body>
 <div id="ui">
-<h1>Recibos de descargo interno</h1>
-<nav class="tabs"><button data-m="new" class="on">Nuevo</button><button data-m="log">Registro</button><button data-m="pry">Proyectos</button><button data-m="emp">Empresa</button></nav>
+<aside id="sb"><div class="br"><img id="bl" alt="" hidden><div><b id="bn"></b><small>Recibos de descargo interno</small></div></div>
+<nav class="tabs"><button data-m="new" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo recibo</button><button data-m="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Registro</button><button data-m="pry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyectos</button><button data-m="emp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M7 9h2M7 13h2M7 17h2"/></svg>Empresa</button></nav><div class="sf">Tus recibos se guardan en este celular.</div></aside>
+<div id="ov"></div>
+<div id="mn"><header class="tb"><button id="mb" aria-label="Abrir menú">☰</button><h1 id="pt">Nuevo recibo</h1></header><div class="ct">
 
 <section id="new">
 <label>Tipo de recibo</label><select id="tipo"></select>
@@ -101,7 +129,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 <textarea id="rt" rows="3" placeholder="Pega aquí un respaldo para restaurarlo" style="margin-top:8px"></textarea><button class="btn ghost" id="rs" style="margin-top:8px">Restaurar respaldo</button>
 <p class="mu">Todo se guarda en este celular. Copia un respaldo de vez en cuando y guárdalo en tus notas o WhatsApp.</p>
 </section>
-</div>
+</div></div></div>
 
 <section id="view" hidden>
 <div class="np bar"><button class="btn ghost" id="bk">← Volver</button><button class="btn" id="pr">Imprimir / PDF</button><button class="btn ghost" id="cpy">Copiar texto</button><button class="btn ghost" id="tpl" style="grid-column:1/-1">Usar como plantilla de un recibo nuevo</button></div>
@@ -218,4 +246,12 @@ if(b){if(b.dataset.s){db.proy=db.proy.filter(x=>x!=p);save();fillProy();renderPr
 $('#fp').value=p;$('#ft').value='';$('#fm').value='';show('log')};
 fillProy();reset();show('new');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* Interfaz con menú lateral */
+const show0=show;show=function(m){show0(m);if(m!='view'){const b=$('.tabs button[data-m="'+m+'"]');$('#pt').textContent=b?b.textContent:'';document.body.classList.remove('nv')}};
+function brand(){$('#bn').textContent=db.emp.nombre||'Mi empresa';const l=$('#bl');l.hidden=!db.emp.logo;if(db.emp.logo)l.src=db.emp.logo}
+const eu0=empUI;empUI=function(){eu0();brand()};
+$('#mb').onclick=()=>document.body.classList.toggle('nv');$('#ov').onclick=()=>document.body.classList.remove('nv');
+EF.forEach(k=>$('#e_'+k).addEventListener('input',brand));
+brand();show('new');
 </script></body></html>
